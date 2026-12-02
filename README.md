@@ -100,8 +100,12 @@ web/                   arayüz (HTML/CSS/JS, derleme gerekmez)
 2B düzlemsel model (derinlik yönünde sonsuz), TE kutuplanmalı optik, tünelleme yok. Elektro-ısıl
 geri besleme yalnızca kararlı ısıl çözümde öz-uyumludur (geçici çözümde κ(T), c_p(T) güncellenir,
 elektrik başlangıç sıcaklığındadır). Alan teorisi tek-parçacık + SCBA düzeyindedir. Safsızlık
-saçılmasındaki T-matris düzeltmesi Si'de 10¹⁹–10²⁰ cm⁻³ mobilitesini Caughey–Thomas'a ~%20 yaklaştırır
+saçılmasındaki T-matris düzeltmesi Si'de 10¹⁹–10²⁰ cm⁻³ mobilitesini Caughey–Thomas'ın ~%20 yakınına getirir
 (Born'da ~2×); 10¹⁷–10¹⁸ cm⁻³ aralığında μ hâlâ 1.2–1.7× büyük kalabilir (iyon çifti/plazmon
 saçılması yok). Tablolar katkı = çoğunluk taşıyıcısı varsayımıyla (çekici merkez) kurulur; azınlık
 taşıyıcıları da aynı μ(N)'yi kullanır (itici merkezlerden saçılma ayrı modellenmez). Sıcak taşıyıcı (alan-bağımlı mobilite) ve eksiton etkileri yok; tablolar
 200–800 K dışında sınırda sabitlenir. Sonuçlar öğretim ve ön tasarım amaçlıdır.
+
+## Lisans
+
+MIT Lisansı: ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
