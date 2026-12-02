@@ -12,6 +12,27 @@ hesaplar. **r-uzayındaki** makroskobik denklemler (Poisson, süreklilik, ısı 
 tabloları yerel T(r), N(r) ile kullanır; ısıl çözüm sıcaklık haritasını günceller ve iki taraf
 yakınsayana dek birbirini besler.
 
+## Ekran görüntüleri
+
+**k-uzayı analizi (Si, N = 10¹⁹ cm⁻³):** bant yapısı, etkileşimli durum yoğunluğu, mekanizma başına
+saçılma hızları, spektral fonksiyon A(k,ε), μ(T), Caughey–Thomas karşılaştırmalı μ(N), S(T), κ_L(T), Eg(T).
+
+![k-uzayı analizi](docs/img/kuzayi_analizi.png)
+
+**Elektro-ısıl öz-uyum (SOI üzerinde n-Si direnç, 5 V):** sıcaklık haritası; altta öz-uyumlu ve
+izotermal I-V eğrileri.
+
+![SOI öz-ısınma](docs/img/soi_oz_isinma.png)
+
+**Si MSM fotodedektör:** optik üretim hızı (log ölçek) ve akım vektörleri; aydınlık/karanlık I-V.
+
+![MSM fotodedektör](docs/img/msm_fotodedektor.png)
+
+**AlGaAs/GaAs çift heteroyapı LED:** aktif katmanda ışınımsal rekombinasyon; elektrik, ısıl ve
+k↔r döngüsü özet kartları.
+
+![AlGaAs/GaAs LED](docs/img/algaas_led.png)
+
 ## Kurulum ve çalıştırma
 
 Gereken: Python 3.10+.
