@@ -1,0 +1,214 @@
+{
+ "version": 1,
+ "name": "Isıl analiz: mikro ısıtıcı (geçici)",
+ "domain": {
+  "x0": 0,
+  "y0": -3,
+  "x1": 40,
+  "y1": 20
+ },
+ "regions": [
+  {
+   "id": "r27",
+   "name": "Si alt tabaka",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     40,
+     20
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "material": "Si",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r28",
+   "name": "SiO2 yalıtım",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     -2
+    ],
+    [
+     40,
+     -2
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "material": "SiO2",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r29",
+   "name": "Ti ısıtıcı şerit",
+   "shape": "rect",
+   "points": [
+    [
+     15,
+     -2.4
+    ],
+    [
+     25,
+     -2.4
+    ],
+    [
+     25,
+     -2
+    ],
+    [
+     15,
+     -2
+    ]
+   ],
+   "material": "Ti",
+   "doping": [],
+   "meshSize": null,
+   "heat": 20000000.0,
+   "electrode": {
+    "name": "ısıtıcı",
+    "voltage": 0,
+    "contact": "ohmic"
+   }
+  }
+ ],
+ "bcs": [],
+ "cuts": [
+  {
+   "id": "c30",
+   "name": "Düşey kesit",
+   "points": [
+    [
+     20,
+     -3
+    ],
+    [
+     20,
+     20
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "T": 300,
+  "mesh": {
+   "maxSize": 1.0,
+   "minAngle": 28,
+   "dopingRefine": true,
+   "refineLevels": 0,
+   "minSize": 0.002,
+   "maxNodes": 60000
+  },
+  "optics": {
+   "enabled": false,
+   "model": "beer",
+   "spectrum": "mono",
+   "wavelength": 600,
+   "intensity": 0.1,
+   "suns": 1,
+   "lambdaMin": 300,
+   "lambdaMax": 1100,
+   "nLambda": 12,
+   "angle": 0,
+   "beam": "plane",
+   "beamCenter": 5,
+   "beamWidth": 2,
+   "ppw": 10,
+   "sides": "symmetric",
+   "maxNodes": 250000
+  },
+  "electrical": {
+   "enabled": false,
+   "models": {
+    "srh": true,
+    "rad": true,
+    "auger": true,
+    "mobility": true
+   },
+   "sweep": {
+    "enabled": false,
+    "electrode": "",
+    "start": 0,
+    "stop": 1,
+    "step": 0.05
+   },
+   "darkIV": true
+  },
+  "thermal": {
+   "enabled": true,
+   "mode": "transient",
+   "time": 2e-05,
+   "steps": 80,
+   "includeElectrical": true,
+   "includeOptical": true,
+   "sides": {
+    "top": {
+     "kind": "convection",
+     "h": 1000,
+     "Tinf": 300,
+     "T": 300,
+     "q": 0
+    },
+    "bottom": {
+     "kind": "temperature",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "left": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "right": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    }
+   }
+  },
+  "physics": {
+   "model": "field",
+   "bgn": true,
+   "thermoelectric": true,
+   "opticalShift": true
+  },
+  "coupling": {
+   "enabled": true,
+   "maxIter": 12,
+   "tol": 0.01,
+   "relax": 0.8,
+   "sweep": "self",
+   "compareIso": false
+  }
+ },
+ "materialOverrides": {}
+}

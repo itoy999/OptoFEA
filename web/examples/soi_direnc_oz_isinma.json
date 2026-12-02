@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "name": "Elektro-ısıl: SOI n-Si direnç öz-ısınması (k↔r)",
+ "domain": {
+  "x0": 0,
+  "y0": -0.5,
+  "x1": 30,
+  "y1": 9.5
+ },
+ "regions": [
+  {
+   "id": "r31",
+   "name": "Safir taban",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     1.5
+    ],
+    [
+     30,
+     1.5
+    ],
+    [
+     30,
+     9.5
+    ],
+    [
+     0,
+     9.5
+    ]
+   ],
+   "material": "Al2O3",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r32",
+   "name": "Gömülü oksit (BOX)",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0.5
+    ],
+    [
+     30,
+     0.5
+    ],
+    [
+     30,
+     1.5
+    ],
+    [
+     0,
+     1.5
+    ]
+   ],
+   "material": "SiO2",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r33",
+   "name": "n-Si film",
+   "shape": "rect",
+   "points": [
+    [
+     4,
+     0
+    ],
+    [
+     26,
+     0
+    ],
+    [
+     26,
+     0.5
+    ],
+    [
+     4,
+     0.5
+    ]
+   ],
+   "material": "Si",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "uniform",
+     "N": 1e+17
+    }
+   ],
+   "meshSize": 0.12,
+   "heat": 0
+  },
+  {
+   "id": "r34",
+   "name": "Sol kontak",
+   "shape": "rect",
+   "points": [
+    [
+     2.5,
+     -0.3
+    ],
+    [
+     5.5,
+     -0.3
+    ],
+    [
+     5.5,
+     0
+    ],
+    [
+     2.5,
+     0
+    ]
+   ],
+   "material": "Al",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "sol",
+    "voltage": 0,
+    "contact": "ohmic"
+   }
+  },
+  {
+   "id": "r35",
+   "name": "Sağ kontak",
+   "shape": "rect",
+   "points": [
+    [
+     24.5,
+     -0.3
+    ],
+    [
+     27.5,
+     -0.3
+    ],
+    [
+     27.5,
+     0
+    ],
+    [
+     24.5,
+     0
+    ]
+   ],
+   "material": "Al",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "sağ",
+    "voltage": 5.0,
+    "contact": "ohmic"
+   }
+  }
+ ],
+ "bcs": [],
+ "cuts": [
+  {
+   "id": "c36",
+   "name": "Film boyunca",
+   "points": [
+    [
+     3,
+     0.25
+    ],
+    [
+     27,
+     0.25
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "T": 300,
+  "mesh": {
+   "maxSize": 0.6,
+   "minAngle": 28,
+   "dopingRefine": true,
+   "refineLevels": 2,
+   "minSize": 0.002,
+   "maxNodes": 60000
+  },
+  "optics": {
+   "enabled": false,
+   "model": "beer",
+   "spectrum": "mono",
+   "wavelength": 600,
+   "intensity": 0.1,
+   "suns": 1,
+   "lambdaMin": 300,
+   "lambdaMax": 1100,
+   "nLambda": 12,
+   "angle": 0,
+   "beam": "plane",
+   "beamCenter": 5,
+   "beamWidth": 2,
+   "ppw": 10,
+   "sides": "symmetric",
+   "maxNodes": 250000
+  },
+  "electrical": {
+   "enabled": true,
+   "models": {
+    "srh": true,
+    "rad": true,
+    "auger": true,
+    "mobility": true
+   },
+   "sweep": {
+    "enabled": true,
+    "electrode": "sağ",
+    "start": 0,
+    "stop": 6,
+    "step": 0.5
+   },
+   "darkIV": true
+  },
+  "thermal": {
+   "enabled": true,
+   "mode": "steady",
+   "time": 0.0001,
+   "steps": 50,
+   "includeElectrical": true,
+   "includeOptical": true,
+   "sides": {
+    "top": {
+     "kind": "convection",
+     "h": 100,
+     "Tinf": 300,
+     "T": 300,
+     "q": 0
+    },
+    "bottom": {
+     "kind": "temperature",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "left": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "right": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    }
+   }
+  },
+  "physics": {
+   "model": "field",
+   "bgn": true,
+   "thermoelectric": true,
+   "opticalShift": true
+  },
+  "coupling": {
+   "enabled": true,
+   "maxIter": 12,
+   "tol": 0.01,
+   "relax": 0.8,
+   "sweep": "self",
+   "compareIso": true
+  }
+ },
+ "materialOverrides": {}
+}

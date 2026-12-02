@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OptoFEA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L12 4 L21 20 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14" r="2.4" fill="#ffb547"/><path d="M12 14 L20 9 M12 14 L4 9" stroke="#ffb547" stroke-width="1.2"/></svg>
+    <b>OptoFEA</b><span>2B optoelektronik sonlu eleman simülatörü</span>
+  </div>
+  <div class="menu">
+    <button id="btnNew" title="Yeni proje">Yeni</button>
+    <button id="btnOpen" title="Proje dosyası aç (.json)">Aç</button>
+    <button id="btnSave" title="Projeyi .json olarak kaydet">Kaydet</button>
+    <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    <select id="exampleSel" title="Örnek projeler"><option value="">Örnekler…</option></select>
+    <span class="vsep"></span>
+    <button id="btnUndo" title="Geri al (Ctrl+Z)">↶</button>
+    <button id="btnRedo" title="Yinele (Ctrl+Y)">↷</button>
+    <button id="btnMaterials" title="Malzeme parametrelerini düzenle">Malzemeler</button>
+  </div>
+  <div class="actions">
+    <button id="btnMesh" title="Ağı oluştur ve göster">Ağ oluştur</button>
+    <button id="btnRun" class="primary" title="Simülasyonu başlat">▶ Simüle et</button>
+    <button id="btnStop" class="danger" title="Simülasyonu durdur" disabled>■ Durdur</button>
+  </div>
+</header>
+
+<main>
+  <aside class="tools" id="tools">
+    <button data-tool="select" title="Seç / taşı / köşe düzenle (V)" class="active">
+      <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg><span>Seç</span></button>
+    <button data-tool="pan" title="Kaydır (H) — orta tuş veya Boşluk+sürükle de çalışır">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg><span>Kaydır</span></button>
+    <div class="tsep"></div>
+    <button data-tool="rect" title="Dikdörtgen bölge (R)">
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12"/></svg><span>Dikdörtgen</span></button>
+    <button data-tool="poly" title="Çokgen bölge (P) — tıklayarak köşe ekle, çift tık/Enter ile kapat">
+      <svg viewBox="0 0 24 24"><path d="M4 18L7 5l10 2 3 9-9 4z"/></svg><span>Çokgen</span></button>
+    <button data-tool="ellipse" title="Elips bölge (E)">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg><span>Elips</span></button>
+    <button data-tool="free" title="Serbest el çizimi (F) — sürükleyerek çiz">
+      <svg viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s4-7 7-4 2 6-1 8"/></svg><span>Serbest</span></button>
+    <div class="tsep"></div>
+    <button data-tool="bc" title="Sınır koşulu çizgisi (B) — tıkla, çift tıkla bitir">
+      <svg viewBox="0 0 24 24"><path d="M3 18L10 8l5 6 6-9" stroke-dasharray="0"/><circle cx="3" cy="18" r="1.6"/><circle cx="21" cy="5" r="1.6"/></svg><span>Sınır</span></button>
+    <button data-tool="cut" title="Kesit çizgisi (K) — 1B profil/bant diyagramı için sürükle">
+      <svg viewBox="0 0 24 24"><path d="M4 20L20 4" stroke-dasharray="3 2"/><text x="2" y="12" font-size="7" stroke="none" fill="currentColor">A</text><text x="16" y="22" font-size="7" stroke="none" fill="currentColor">B</text></svg><span>Kesit</span></button>
+    <div class="tsep"></div>
+    <button id="btnSnap" class="toggle on" title="Izgaraya ve köşelere yakala (G)">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg><span>Yakala</span></button>
+    <button id="btnFit" title="Görünümü sığdır (0)">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Sığdır</span></button>
+  </aside>
+
+  <section class="center">
+    <div class="viewtabs">
+      <button data-mode="geometry" class="active">Geometri</button>
+      <button data-mode="mesh">Ağ</button>
+      <button data-mode="results">Sonuçlar</button>
+      <div class="resbar" id="resbar"></div>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="view"></canvas>
+      <div class="readout" id="readout"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <div class="splitter" id="splitter"></div>
+    <div class="bottom" id="bottom">
+      <div class="btabs">
+        <button data-btab="summary" class="active">Özet</button>
+        <button data-btab="iv">I-V</button>
+        <button data-btab="cut">Kesit</button>
+        <button data-btab="spectrum">Optik spektrum</button>
+        <button data-btab="thermal">Isıl</button>
+        <button data-btab="log">Günlük</button>
+      </div>
+      <div class="bpanes">
+        <div class="bpane active" data-bpane="summary" id="summaryPane"><div class="empty">Simülasyon sonucu yok. Bir örnek açın veya geometri çizip ▶ Simüle et'e basın.</div></div>
+        <div class="bpane chartpane" data-bpane="iv"><div class="chartctl" id="ivCtl"></div><canvas id="ivChart"></canvas></div>
+        <div class="bpane chartpane" data-bpane="cut"><div class="chartctl" id="cutCtl"></div><canvas id="cutChart"></canvas></div>
+        <div class="bpane chartpane" data-bpane="spectrum"><div class="chartctl" id="specCtl"></div><canvas id="specChart"></canvas></div>
+        <div class="bpane chartpane" data-bpane="thermal"><div class="chartctl" id="thCtl"></div><canvas id="thChart"></canvas></div>
+        <div class="bpane" data-bpane="log"><pre id="logPane"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="panel" id="objPanel">
+      <div class="phead">Nesneler <span class="count" id="objCount"></span></div>
+      <div class="pbody" id="objList"></div>
+    </div>
+    <div class="panel grow" id="propPanel">
+      <div class="phead" id="propHead">Özellikler</div>
+      <div class="pbody" id="propBody"></div>
+    </div>
+    <div class="panel grow" id="setPanel">
+      <div class="phead">Simülasyon ayarları</div>
+      <div class="pbody" id="setBody"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="status">
+  <span id="statusText">Hazır</span>
+  <div class="progress"><div id="progressBar"></div></div>
+  <span id="statusRight"></span>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox">
+    <div class="mhead"><span id="modalTitle"></span><button id="modalClose">✕</button></div>
+    <div class="mbody" id="modalBody"></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

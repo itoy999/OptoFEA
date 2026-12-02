@@ -1,0 +1,26 @@
+[
+ {
+  "file": "si_gunes_hucresi.json",
+  "name": "Si p-n güneş hücresi (AM1.5, Beer-Lambert)"
+ },
+ {
+  "file": "gaas_pin_fotodiyot.json",
+  "name": "GaAs p-i-n fotodiyot (Helmholtz, 650 nm)"
+ },
+ {
+  "file": "algaas_led.json",
+  "name": "AlGaAs/GaAs çift heteroyapı LED"
+ },
+ {
+  "file": "si_msm_fotodedektor.json",
+  "name": "Si MSM fotodedektör (Schottky, Gauss ışını)"
+ },
+ {
+  "file": "mikro_isitici.json",
+  "name": "Isıl analiz: mikro ısıtıcı (geçici)"
+ },
+ {
+  "file": "soi_direnc_oz_isinma.json",
+  "name": "Elektro-ısıl: SOI n-Si direnç öz-ısınması (k↔r)"
+ }
+]

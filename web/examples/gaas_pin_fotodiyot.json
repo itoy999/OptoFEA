@@ -1,0 +1,318 @@
+{
+ "version": 1,
+ "name": "GaAs p-i-n fotodiyot (Helmholtz, 650 nm)",
+ "domain": {
+  "x0": 0,
+  "y0": -0.5,
+  "x1": 2,
+  "y1": 2.0
+ },
+ "regions": [
+  {
+   "id": "r8",
+   "name": "Si3N4 kaplama",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0.08
+    ],
+    [
+     0,
+     0.08
+    ]
+   ],
+   "material": "Si3N4",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r9",
+   "name": "p+ GaAs",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0.08
+    ],
+    [
+     2,
+     0.08
+    ],
+    [
+     2,
+     0.28
+    ],
+    [
+     0,
+     0.28
+    ]
+   ],
+   "material": "GaAs",
+   "doping": [
+    {
+     "type": "acceptor",
+     "profile": "uniform",
+     "N": 2e+18
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r10",
+   "name": "i-GaAs (soğurucu)",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0.28
+    ],
+    [
+     2,
+     0.28
+    ],
+    [
+     2,
+     1.08
+    ],
+    [
+     0,
+     1.08
+    ]
+   ],
+   "material": "GaAs",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "uniform",
+     "N": 1000000000000000.0
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r11",
+   "name": "n+ GaAs",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     1.08
+    ],
+    [
+     2,
+     1.08
+    ],
+    [
+     2,
+     1.9
+    ],
+    [
+     0,
+     1.9
+    ]
+   ],
+   "material": "GaAs",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "uniform",
+     "N": 2e+18
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r12",
+   "name": "Anot (üst)",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     -0.1
+    ],
+    [
+     0.3,
+     -0.1
+    ],
+    [
+     0.3,
+     0.08
+    ],
+    [
+     0,
+     0.08
+    ]
+   ],
+   "material": "Au",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "anot",
+    "voltage": -1.0,
+    "contact": "ohmic"
+   }
+  },
+  {
+   "id": "r13",
+   "name": "Katot (alt)",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     1.9
+    ],
+    [
+     2,
+     1.9
+    ],
+    [
+     2,
+     2.0
+    ],
+    [
+     0,
+     2.0
+    ]
+   ],
+   "material": "Au",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "katot",
+    "voltage": 0,
+    "contact": "ohmic"
+   }
+  }
+ ],
+ "bcs": [],
+ "cuts": [
+  {
+   "id": "c14",
+   "name": "Düşey kesit",
+   "points": [
+    [
+     1.2,
+     -0.5
+    ],
+    [
+     1.2,
+     2.0
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "T": 300,
+  "mesh": {
+   "maxSize": 0.08,
+   "minAngle": 28,
+   "dopingRefine": true,
+   "refineLevels": 3,
+   "minSize": 0.002,
+   "maxNodes": 60000
+  },
+  "optics": {
+   "enabled": true,
+   "model": "helmholtz",
+   "spectrum": "mono",
+   "wavelength": 650,
+   "intensity": 0.1,
+   "suns": 1,
+   "lambdaMin": 300,
+   "lambdaMax": 1100,
+   "nLambda": 12,
+   "angle": 0,
+   "beam": "plane",
+   "beamCenter": 5,
+   "beamWidth": 2,
+   "ppw": 10,
+   "sides": "symmetric",
+   "maxNodes": 250000
+  },
+  "electrical": {
+   "enabled": true,
+   "models": {
+    "srh": true,
+    "rad": true,
+    "auger": true,
+    "mobility": true
+   },
+   "sweep": {
+    "enabled": true,
+    "electrode": "anot",
+    "start": -2,
+    "stop": 1.0,
+    "step": 0.1
+   },
+   "darkIV": true
+  },
+  "thermal": {
+   "enabled": false,
+   "mode": "steady",
+   "time": 0.0001,
+   "steps": 50,
+   "includeElectrical": true,
+   "includeOptical": true,
+   "sides": {
+    "top": {
+     "kind": "convection",
+     "h": 10,
+     "Tinf": 300,
+     "T": 300,
+     "q": 0
+    },
+    "bottom": {
+     "kind": "temperature",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "left": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "right": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    }
+   }
+  },
+  "physics": {
+   "model": "field",
+   "bgn": true,
+   "thermoelectric": true,
+   "opticalShift": true
+  },
+  "coupling": {
+   "enabled": true,
+   "maxIter": 12,
+   "tol": 0.01,
+   "relax": 0.8,
+   "sweep": "self",
+   "compareIso": false
+  }
+ },
+ "materialOverrides": {}
+}

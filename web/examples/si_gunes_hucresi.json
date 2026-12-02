@@ -1,0 +1,333 @@
+{
+ "version": 1,
+ "name": "Si p-n güneş hücresi (AM1.5, Beer-Lambert)",
+ "domain": {
+  "x0": 0,
+  "y0": -0.6,
+  "x1": 10,
+  "y1": 20.4
+ },
+ "regions": [
+  {
+   "id": "r1",
+   "name": "p-tipi taban",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "material": "Si",
+   "doping": [
+    {
+     "type": "acceptor",
+     "profile": "uniform",
+     "N": 1e+16
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r2",
+   "name": "n+ emitör",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     0.6
+    ],
+    [
+     0,
+     0.6
+    ]
+   ],
+   "material": "Si",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "gaussian",
+     "N": 1e+19,
+     "depth": 0,
+     "sigma": 0.12,
+     "side": "top"
+    },
+    {
+     "type": "acceptor",
+     "profile": "uniform",
+     "N": 1e+16
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r3",
+   "name": "p+ arka yüzey alanı",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     19.5
+    ],
+    [
+     10,
+     19.5
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "material": "Si",
+   "doping": [
+    {
+     "type": "acceptor",
+     "profile": "erfc",
+     "N": 5e+18,
+     "L": 0.15,
+     "side": "bottom"
+    },
+    {
+     "type": "acceptor",
+     "profile": "uniform",
+     "N": 1e+16
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r4",
+   "name": "SiN yansıma önleyici",
+   "shape": "rect",
+   "points": [
+    [
+     1,
+     -0.075
+    ],
+    [
+     10,
+     -0.075
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "material": "Si3N4",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r5",
+   "name": "Ön parmak kontak",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     -0.4
+    ],
+    [
+     1,
+     -0.4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "material": "Al",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "katot",
+    "voltage": 0,
+    "contact": "ohmic"
+   }
+  },
+  {
+   "id": "r6",
+   "name": "Arka kontak",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     20
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     10,
+     20.3
+    ],
+    [
+     0,
+     20.3
+    ]
+   ],
+   "material": "Al",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "anot",
+    "voltage": 0,
+    "contact": "ohmic"
+   }
+  }
+ ],
+ "bcs": [],
+ "cuts": [
+  {
+   "id": "c7",
+   "name": "Düşey kesit",
+   "points": [
+    [
+     5,
+     -0.6
+    ],
+    [
+     5,
+     20.3
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "T": 300,
+  "mesh": {
+   "maxSize": 0.8,
+   "minAngle": 28,
+   "dopingRefine": true,
+   "refineLevels": 3,
+   "minSize": 0.02,
+   "maxNodes": 60000
+  },
+  "optics": {
+   "enabled": true,
+   "model": "beer",
+   "spectrum": "am15",
+   "wavelength": 600,
+   "intensity": 0.1,
+   "suns": 1,
+   "lambdaMin": 300,
+   "lambdaMax": 1100,
+   "nLambda": 16,
+   "angle": 0,
+   "beam": "plane",
+   "beamCenter": 5,
+   "beamWidth": 2,
+   "ppw": 10,
+   "sides": "symmetric",
+   "maxNodes": 250000
+  },
+  "electrical": {
+   "enabled": true,
+   "models": {
+    "srh": true,
+    "rad": true,
+    "auger": true,
+    "mobility": true
+   },
+   "sweep": {
+    "enabled": true,
+    "electrode": "anot",
+    "start": 0,
+    "stop": 0.66,
+    "step": 0.03
+   },
+   "darkIV": true
+  },
+  "thermal": {
+   "enabled": true,
+   "mode": "steady",
+   "time": 0.0001,
+   "steps": 50,
+   "includeElectrical": true,
+   "includeOptical": true,
+   "sides": {
+    "top": {
+     "kind": "convection",
+     "h": 10,
+     "Tinf": 300,
+     "T": 300,
+     "q": 0
+    },
+    "bottom": {
+     "kind": "temperature",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "left": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "right": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    }
+   }
+  },
+  "physics": {
+   "model": "field",
+   "bgn": true,
+   "thermoelectric": true,
+   "opticalShift": true
+  },
+  "coupling": {
+   "enabled": true,
+   "maxIter": 12,
+   "tol": 0.01,
+   "relax": 0.8,
+   "sweep": "self",
+   "compareIso": false
+  }
+ },
+ "materialOverrides": {}
+}

@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "name": "Si MSM fotodedektör (Schottky, Gauss ışını)",
+ "domain": {
+  "x0": 0,
+  "y0": -0.5,
+  "x1": 12,
+  "y1": 6
+ },
+ "regions": [
+  {
+   "id": "r22",
+   "name": "n-Si",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "material": "Si",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "uniform",
+     "N": 1000000000000000.0
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r23",
+   "name": "SiO2 pasivasyon",
+   "shape": "rect",
+   "points": [
+    [
+     4,
+     -0.1
+    ],
+    [
+     8,
+     -0.1
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "material": "SiO2",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r24",
+   "name": "Sol elektrot",
+   "shape": "rect",
+   "points": [
+    [
+     1.5,
+     -0.15
+    ],
+    [
+     4,
+     -0.15
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     1.5,
+     0
+    ]
+   ],
+   "material": "Au",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "sol",
+    "voltage": 0,
+    "contact": "schottky"
+   }
+  },
+  {
+   "id": "r25",
+   "name": "Sağ elektrot",
+   "shape": "rect",
+   "points": [
+    [
+     8,
+     -0.15
+    ],
+    [
+     10.5,
+     -0.15
+    ],
+    [
+     10.5,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "material": "Au",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "sağ",
+    "voltage": 3.0,
+    "contact": "schottky"
+   }
+  }
+ ],
+ "bcs": [],
+ "cuts": [
+  {
+   "id": "c26",
+   "name": "Yatay kesit",
+   "points": [
+    [
+     0,
+     0.3
+    ],
+    [
+     12,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "T": 300,
+  "mesh": {
+   "maxSize": 0.3,
+   "minAngle": 28,
+   "dopingRefine": true,
+   "refineLevels": 3,
+   "minSize": 0.002,
+   "maxNodes": 60000
+  },
+  "optics": {
+   "enabled": true,
+   "model": "beer",
+   "spectrum": "mono",
+   "wavelength": 600,
+   "intensity": 1.0,
+   "suns": 1,
+   "lambdaMin": 300,
+   "lambdaMax": 1100,
+   "nLambda": 12,
+   "angle": 0,
+   "beam": "gaussian",
+   "beamCenter": 6,
+   "beamWidth": 2,
+   "ppw": 10,
+   "sides": "symmetric",
+   "maxNodes": 250000
+  },
+  "electrical": {
+   "enabled": true,
+   "models": {
+    "srh": true,
+    "rad": true,
+    "auger": true,
+    "mobility": true
+   },
+   "sweep": {
+    "enabled": true,
+    "electrode": "sağ",
+    "start": 0,
+    "stop": 5,
+    "step": 0.25
+   },
+   "darkIV": true
+  },
+  "thermal": {
+   "enabled": false,
+   "mode": "steady",
+   "time": 0.0001,
+   "steps": 50,
+   "includeElectrical": true,
+   "includeOptical": true,
+   "sides": {
+    "top": {
+     "kind": "convection",
+     "h": 10,
+     "Tinf": 300,
+     "T": 300,
+     "q": 0
+    },
+    "bottom": {
+     "kind": "temperature",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "left": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "right": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    }
+   }
+  },
+  "physics": {
+   "model": "field",
+   "bgn": true,
+   "thermoelectric": true,
+   "opticalShift": true
+  },
+  "coupling": {
+   "enabled": true,
+   "maxIter": 12,
+   "tol": 0.01,
+   "relax": 0.8,
+   "sweep": "self",
+   "compareIso": false
+  }
+ },
+ "materialOverrides": {
+  "Au": {
+   "wf": 4.85
+  }
+ }
+}

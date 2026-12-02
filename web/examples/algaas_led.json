@@ -1,0 +1,324 @@
+{
+ "version": 1,
+ "name": "AlGaAs/GaAs çift heteroyapı LED",
+ "domain": {
+  "x0": 0,
+  "y0": -0.2,
+  "x1": 4,
+  "y1": 3.2
+ },
+ "regions": [
+  {
+   "id": "r15",
+   "name": "p-AlGaAs kuşatma",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1.0
+    ],
+    [
+     0,
+     1.0
+    ]
+   ],
+   "material": "AlGaAs",
+   "doping": [
+    {
+     "type": "acceptor",
+     "profile": "uniform",
+     "N": 1e+18
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r16",
+   "name": "GaAs aktif katman",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     1.0
+    ],
+    [
+     4,
+     1.0
+    ],
+    [
+     4,
+     1.3
+    ],
+    [
+     0,
+     1.3
+    ]
+   ],
+   "material": "GaAs",
+   "doping": [
+    {
+     "type": "acceptor",
+     "profile": "uniform",
+     "N": 1e+16
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r17",
+   "name": "n-AlGaAs kuşatma",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     1.3
+    ],
+    [
+     4,
+     1.3
+    ],
+    [
+     4,
+     2.8
+    ],
+    [
+     0,
+     2.8
+    ]
+   ],
+   "material": "AlGaAs",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "uniform",
+     "N": 1e+18
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r18",
+   "name": "n+ GaAs alt tabaka",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     2.8
+    ],
+    [
+     4,
+     2.8
+    ],
+    [
+     4,
+     3.1
+    ],
+    [
+     0,
+     3.1
+    ]
+   ],
+   "material": "GaAs",
+   "doping": [
+    {
+     "type": "donor",
+     "profile": "uniform",
+     "N": 2e+18
+    }
+   ],
+   "meshSize": null,
+   "heat": 0
+  },
+  {
+   "id": "r19",
+   "name": "Anot",
+   "shape": "rect",
+   "points": [
+    [
+     1.5,
+     -0.1
+    ],
+    [
+     2.5,
+     -0.1
+    ],
+    [
+     2.5,
+     0
+    ],
+    [
+     1.5,
+     0
+    ]
+   ],
+   "material": "Au",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "anot",
+    "voltage": 1.5,
+    "contact": "ohmic"
+   }
+  },
+  {
+   "id": "r20",
+   "name": "Katot",
+   "shape": "rect",
+   "points": [
+    [
+     0,
+     3.1
+    ],
+    [
+     4,
+     3.1
+    ],
+    [
+     4,
+     3.2
+    ],
+    [
+     0,
+     3.2
+    ]
+   ],
+   "material": "Au",
+   "doping": [],
+   "meshSize": null,
+   "heat": 0,
+   "electrode": {
+    "name": "katot",
+    "voltage": 0,
+    "contact": "ohmic"
+   }
+  }
+ ],
+ "bcs": [],
+ "cuts": [
+  {
+   "id": "c21",
+   "name": "Düşey kesit",
+   "points": [
+    [
+     2,
+     -0.2
+    ],
+    [
+     2,
+     3.2
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "T": 300,
+  "mesh": {
+   "maxSize": 0.15,
+   "minAngle": 28,
+   "dopingRefine": true,
+   "refineLevels": 3,
+   "minSize": 0.002,
+   "maxNodes": 60000
+  },
+  "optics": {
+   "enabled": false,
+   "model": "beer",
+   "spectrum": "mono",
+   "wavelength": 600,
+   "intensity": 0.1,
+   "suns": 1,
+   "lambdaMin": 300,
+   "lambdaMax": 1100,
+   "nLambda": 12,
+   "angle": 0,
+   "beam": "plane",
+   "beamCenter": 5,
+   "beamWidth": 2,
+   "ppw": 10,
+   "sides": "symmetric",
+   "maxNodes": 250000
+  },
+  "electrical": {
+   "enabled": true,
+   "models": {
+    "srh": true,
+    "rad": true,
+    "auger": true,
+    "mobility": true
+   },
+   "sweep": {
+    "enabled": true,
+    "electrode": "anot",
+    "start": 0,
+    "stop": 1.6,
+    "step": 0.05
+   },
+   "darkIV": true
+  },
+  "thermal": {
+   "enabled": true,
+   "mode": "steady",
+   "time": 0.0001,
+   "steps": 50,
+   "includeElectrical": true,
+   "includeOptical": true,
+   "sides": {
+    "top": {
+     "kind": "convection",
+     "h": 1000,
+     "Tinf": 300,
+     "T": 300,
+     "q": 0
+    },
+    "bottom": {
+     "kind": "temperature",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "left": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    },
+    "right": {
+     "kind": "adiabatic",
+     "T": 300,
+     "h": 10,
+     "Tinf": 300,
+     "q": 0
+    }
+   }
+  },
+  "physics": {
+   "model": "field",
+   "bgn": true,
+   "thermoelectric": true,
+   "opticalShift": true
+  },
+  "coupling": {
+   "enabled": true,
+   "maxIter": 12,
+   "tol": 0.01,
+   "relax": 0.8,
+   "sweep": "self",
+   "compareIso": false
+  }
+ },
+ "materialOverrides": {}
+}
